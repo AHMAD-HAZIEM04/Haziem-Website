@@ -109,7 +109,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 .panel>div{padding-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}
 .mini{display:flex;flex-direction:column;gap:6px}
 .mini .r{display:flex;align-items:center;gap:10px;font-size:13px}
-.mini .n{flex:0 0 70px;font-weight:600;color:var(--ink)}
+.mini .n{flex:0 0 92px;font-weight:600;color:var(--ink)}
 .mini .t{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
 .mini .t i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .8s ease}
 .mini .x{flex:0 0 56px;text-align:right}
@@ -120,8 +120,29 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 .top.show{opacity:1;pointer-events:auto}
 .top:hover{transform:translateY(-3px)}
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.hh{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hh .hero{flex:1 1 420px}
+.photo{flex:0 0 300px;width:300px;aspect-ratio:4/4.5;border-radius:28px;overflow:hidden;background:var(--tint);border:1px solid var(--line);box-shadow:0 18px 40px rgba(15,118,110,.14);transition:transform .3s}
+.photo:hover{transform:translateY(-4px) rotate(-1deg)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.proof{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.proof figure,.strip figure{margin:0;flex:0 0 auto;scroll-snap-align:start}
+.proof button,.strip button{display:block;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.proof button:hover,.strip button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,118,110,.16)}
+.proof img{height:170px;width:auto;display:block}
+.proof figcaption,.strip figcaption{font-size:12px;color:var(--muted);padding-top:6px;text-align:center}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+.strip img{height:150px;width:auto;display:block}
+.ba{display:flex;gap:10px}
+.ba figure{flex:1;margin:0;display:flex;flex-direction:column;gap:6px}
+.ba video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#111;display:block}
+.ba figcaption{font-size:12px;font-weight:600;color:var(--ink);text-align:center}
+.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(17,24,39,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-@media(max-width:600px){.bars{gap:8px}.labels{gap:8px}nav{position:static}nav .wrap{padding-top:14px;padding-bottom:14px}.links{gap:14px;font-size:14px}.links .pill{padding:9px 16px}}
+@media(max-width:600px){.hh{gap:8px}.photo{order:-1;flex:0 0 150px;width:150px;aspect-ratio:1;border-radius:50%;margin-top:24px}.proof img{height:140px}.bars{gap:8px}.labels{gap:8px}nav{position:static}nav .wrap{padding-top:14px;padding-bottom:14px}.links{gap:14px;font-size:14px}.links .pill{padding:9px 16px}}
 </style>
 </head>
 <body>
@@ -136,6 +157,8 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 </div></nav>
 
 <header id="top" class="wrap">
+<div class="hh">
+<div class="photo reveal"><img src="img/hero.jpg" width="800" height="905" alt="Ahmad Haziem in a black suit and maroon shirt"></div>
 <div class="hero reveal">
 <div class="eyebrow">Digital marketing intern · Final-year IT, IIUM</div>
 <h1>I make short-form videos and pick products with data.</h1>
@@ -146,15 +169,16 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 </div>
 <div class="small">Available for a 6-month internship from 22 February 2027 · Batu Caves, Selangor · open to relocate</div>
 </div>
+</div>
 </header>
 
 <div id="impact" class="band"><div class="wrap">
-<div class="label">Impact, Aug–Nov 2026</div>
+<div class="label">Impact, Aug–Dec 2026</div>
 <div class="grid">
-<div class="stat reveal"><b data-count="70" data-pre="RM" data-suf="K" data-dec="0">RM70K</b><span>attributed sales (GMV)</span></div>
-<div class="stat reveal"><b data-count="6.1" data-suf="K" data-dec="1">6.1K</b><span>items sold</span></div>
-<div class="stat reveal"><b data-count="1.1" data-suf="M" data-dec="1">1.1M</b><span>views on my best TikTok video</span></div>
-<div class="stat reveal"><b data-count="200" data-suf="K" data-dec="0">200K</b><span>product clicks from my content</span></div>
+<div class="stat reveal"><b data-count="89" data-pre="RM" data-suf="K" data-dec="0">RM89K</b><span>attributed sales (GMV)</span></div>
+<div class="stat reveal"><b data-count="7.2" data-suf="K" data-dec="1">7.2K</b><span>items sold</span></div>
+<div class="stat reveal"><b data-count="1.25" data-suf="M" data-dec="2">1.25M</b><span>views across my top 5 TikTok videos</span></div>
+<div class="stat reveal"><b data-count="227" data-suf="K" data-dec="0">227K</b><span>product clicks from my content</span></div>
 </div>
 <div class="label" style="padding-top:8px">Monthly performance, 2026 (tap a bar)</div>
 <div class="chart reveal">
@@ -162,10 +186,17 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 <button class="on" data-k="gmv">Sales (GMV)</button><button data-k="items">Items sold</button><button data-k="imp">Impressions</button><button data-k="clk">Clicks</button>
 </div>
 <div class="bars" id="bars"></div>
-<div class="labels"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+<div class="labels"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec*</span></div>
 <div class="detail" id="detail"></div>
 </div>
-<div class="note">GMV is the total sales value attributed to my content, not my earnings. Source: TikTok analytics.</div>
+<div class="label" style="padding-top:8px">Proof: TikTok Shop analytics (tap to enlarge)</div>
+<div class="proof reveal">
+<figure><button type="button" data-lb="img/m-aug.jpg"><img src="img/m-aug.jpg" width="900" height="748" loading="lazy" alt="TikTok Shop analytics for August 2026"></button><figcaption>August</figcaption></figure>
+<figure><button type="button" data-lb="img/m-sep.jpg"><img src="img/m-sep.jpg" width="900" height="731" loading="lazy" alt="TikTok Shop analytics for September 2026"></button><figcaption>September</figcaption></figure>
+<figure><button type="button" data-lb="img/m-nov.jpg"><img src="img/m-nov.jpg" width="900" height="743" loading="lazy" alt="TikTok Shop analytics for November 2026"></button><figcaption>November</figcaption></figure>
+<figure><button type="button" data-lb="img/m-dec.jpg"><img src="img/m-dec.jpg" width="900" height="740" loading="lazy" alt="TikTok Shop analytics for 1 to 27 December 2026"></button><figcaption>December (1–27)</figcaption></figure>
+</div>
+<div class="note">GMV is the total sales value attributed to my content, not my earnings. *December covers 1–27 Dec. Source: TikTok analytics.</div>
 </div></div>
 
 <section><div class="wrap reveal">
@@ -181,18 +212,27 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 <section id="work"><div class="wrap reveal">
 <h2>Selected work</h2>
 <div class="grid" style="gap:24px">
-<div class="work"><div class="banner">855K views</div><div class="body">
+<div class="work"><div class="banner">1.25M views</div><div class="body">
 <div class="k">Content</div><div class="t">Short-form product video series</div>
-<div class="d">Product demos on TikTok (insole, bottle, door rack), each opened with a spoken hook.</div>
-<div class="r">Result: 855K views across 3 videos · best 322.7K</div>
-<button class="more" aria-expanded="false">See the 3 videos <i>&#9662;</i></button>
+<div class="d">Product demos on TikTok (insole, foldable table, towel rack, phone holder, posture corrector), each opened with a spoken hook.</div>
+<div class="r">Result: 1.25M views across 5 videos · best 352.6K</div>
+<button class="more" aria-expanded="false">See the 5 videos <i>&#9662;</i></button>
 <div class="panel"><div>
-<div class="mini">
-<div class="r"><span class="n">Bottle</span><span class="t"><i data-w="100"></i></span><span class="x">322.7K</span></div>
-<div class="r"><span class="n">Insole</span><span class="t"><i data-w="98.7"></i></span><span class="x">318.4K</span></div>
-<div class="r"><span class="n">Door rack</span><span class="t"><i data-w="66.3"></i></span><span class="x">214K</span></div>
+<div class="strip">
+<figure><button type="button" data-lb="img/v-insole.jpg"><img src="img/v-insole.jpg" width="400" height="521" loading="lazy" alt="Insole video, 352.6K views"></button></figure>
+<figure><button type="button" data-lb="img/v-meja.jpg"><img src="img/v-meja.jpg" width="400" height="530" loading="lazy" alt="Foldable table video, 323.4K views"></button></figure>
+<figure><button type="button" data-lb="img/v-towel.jpg"><img src="img/v-towel.jpg" width="400" height="540" loading="lazy" alt="Towel rack video, 281.9K views"></button></figure>
+<figure><button type="button" data-lb="img/v-phone.jpg"><img src="img/v-phone.jpg" width="400" height="533" loading="lazy" alt="Phone holder video, 169.9K views"></button></figure>
+<figure><button type="button" data-lb="img/v-posture.jpg"><img src="img/v-posture.jpg" width="400" height="526" loading="lazy" alt="Posture corrector video, 122K views"></button></figure>
 </div>
-<div>Each video opens with a spoken hook and on-screen caption in the first seconds. Source: TikTok analytics.</div>
+<div class="mini">
+<div class="r"><span class="n">Insole</span><span class="t"><i data-w="100"></i></span><span class="x">352.6K</span></div>
+<div class="r"><span class="n">Table</span><span class="t"><i data-w="91.7"></i></span><span class="x">323.4K</span></div>
+<div class="r"><span class="n">Towel rack</span><span class="t"><i data-w="80"></i></span><span class="x">281.9K</span></div>
+<div class="r"><span class="n">Phone holder</span><span class="t"><i data-w="48.2"></i></span><span class="x">169.9K</span></div>
+<div class="r"><span class="n">Posture</span><span class="t"><i data-w="34.6"></i></span><span class="x">122K</span></div>
+</div>
+<div>Each video opens with a spoken hook and on-screen caption in the first seconds. Source: TikTok.</div>
 </div></div>
 </div></div>
 <div class="work"><div class="banner">5-figure months</div><div class="body">
@@ -201,6 +241,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 <div class="r">Result: consistent five-figure monthly sales (RM12K–RM26K GMV)</div>
 <button class="more" aria-expanded="false">How I choose products <i>&#9662;</i></button>
 <div class="panel"><div>
+<img class="shot" data-lb="img/product-data.jpg" src="img/product-data.jpg" width="900" height="716" loading="lazy" alt="TikTok Shop product data: orders, click-through rate, number of creators and add-to-cart users">
 <ul><li>Check platform data: sales, trends and commission rate.</li><li>Pick products with real demand, then deal with the seller for samples and better commission.</li><li>Track views, watch time and clicks, then adjust the next video.</li></ul>
 </div></div>
 </div></div>
@@ -210,6 +251,10 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 <div class="r">Result: replaced 10+ minutes of manual phone editing per video</div>
 <button class="more" aria-expanded="false">Before and after <i>&#9662;</i></button>
 <div class="panel"><div>
+<div class="ba">
+<figure><video controls muted playsinline preload="none" poster="img/before-poster.jpg" src="video/before.mp4"></video><figcaption>Before: raw clip, 31s</figcaption></figure>
+<figure><video controls muted playsinline preload="none" poster="img/after-poster.jpg" src="video/after.mp4"></video><figcaption>After: edited with Claude, 27s</figcaption></figure>
+</div>
 <ul><li><b>Before:</b> 10+ minutes of manual editing on my phone for every video.</li><li><b>After:</b> an automated process with Claude, so I spend that time on research, filming and posting.</li><li><b>Reusable styles:</b> clean talking-head, and captioned with matched B-roll, sound effects and music.</li></ul>
 </div></div>
 </div></div>
@@ -256,11 +301,11 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 <button class="top" id="top-btn" aria-label="Back to top">&#8593;</button>
 <script>
 (function(){
-var D={gmv:{l:"Sales (GMV)",v:[26.1,14.7,12.3,16.9],f:function(x){return"RM"+x+"K"}},
-items:{l:"Items sold",v:[2300,1400,995,1400],f:function(x){return x>=1000?(x/1000).toFixed(1).replace(".0","")+"K":x}},
-imp:{l:"Impressions",v:[2000,1100,906,1100],f:function(x){return x>=1000?(x/1000).toFixed(1)+"M":x+"K"}},
-clk:{l:"Clicks",v:[99.6,36.9,31.9,31.7],f:function(x){return x+"K"}}};
-var M=["August","September","October","November"],cur="gmv",sel=3;
+var D={gmv:{l:"Sales (GMV)",v:[26.1,14.7,12.3,16.9,19.1],f:function(x){return"RM"+x+"K"}},
+items:{l:"Items sold",v:[2300,1400,995,1400,1100],f:function(x){return x>=1000?(x/1000).toFixed(1).replace(".0","")+"K":x}},
+imp:{l:"Impressions",v:[2000,1100,906,1100,650.4],f:function(x){return x>=1000?(x/1000).toFixed(1)+"M":x+"K"}},
+clk:{l:"Clicks",v:[99.6,36.9,31.9,31.7,26.6],f:function(x){return x+"K"}}};
+var M=["August","September","October","November","December (1–27 Dec)"],cur="gmv",sel=4;
 var bars=document.getElementById("bars"),det=document.getElementById("detail"),tabs=document.getElementById("tabs");
 function render(anim){
 var d=D[cur],mx=Math.max.apply(null,d.v);
@@ -311,6 +356,10 @@ links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+c
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 bt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
 
+var lb=document.createElement("div");lb.className="lb";lb.innerHTML="<img alt=''>";document.body.appendChild(lb);
+function closeLb(){lb.classList.remove("show")}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-lb]");if(t){lb.firstChild.src=t.getAttribute("data-lb");lb.classList.add("show")}else if(lb.classList.contains("show")){closeLb()}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
 var cp=document.getElementById("copy");
 cp.onclick=function(){var t="a.haziem@student.iium.edu.my";
 function done(){cp.textContent="Copied!";setTimeout(function(){cp.textContent="Copy email"},1800)}
