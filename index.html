@@ -69,20 +69,74 @@ section .wrap{display:flex;flex-direction:column;gap:30px}
 .contact .c{display:flex;flex-direction:column;gap:12px;text-align:center}
 .contact .c .pill{background:#fff;color:var(--ink)}
 @media(max-width:600px){.contact{padding:32px 24px}.hero{padding:48px 0 40px}}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-filter:blur(8px)}
+.links a:not(.pill){position:relative;padding:4px 0}
+.links a:not(.pill)::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .25s}
+.links a:not(.pill):hover::after,.links a.on::after{width:100%}
+.links a.on{color:var(--accent)}
+.pill{transition:transform .2s,box-shadow .2s,background .2s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(17,24,39,.15)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.stat,.card,.month,.work{transition:transform .25s,box-shadow .25s,border-color .25s}
+.stat:hover,.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(15,118,110,.12)}
+.card:hover{border-color:var(--accent)}
+.tag{transition:background .2s,color .2s,border-color .2s}
+.tag:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chart{display:flex;flex-direction:column;gap:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid #D1D5DB;background:#fff;color:#374151;cursor:pointer;transition:all .2s}
+.tabs button:hover{border-color:var(--accent)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bars{display:flex;align-items:flex-end;gap:16px;height:200px;padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.bar .v{font-size:13px;font-weight:700;color:var(--ink)}
+.bar .col{width:100%;max-width:90px;border-radius:10px 10px 0 0;background:#CFE3E0;transition:height .6s cubic-bezier(.2,.8,.2,1),background .2s}
+.bar:hover .col,.bar.on .col{background:var(--accent)}
+.bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.labels{display:flex;gap:16px;padding:0 4px}
+.labels span{flex:1;text-align:center;font-size:14px;font-weight:600;color:var(--muted)}
+.detail{display:flex;flex-wrap:wrap;gap:12px;padding:18px 20px;border-radius:14px;background:var(--tint)}
+.detail div{flex:1 1 130px}
+.detail b{display:block;font-size:22px;color:var(--accent)}
+.detail span{font-size:13px;color:var(--muted)}
+.detail h4{flex:1 1 100%;margin:0;font-size:15px}
+.more{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px}
+.more i{display:inline-block;font-style:normal;transition:transform .25s}
+.more[aria-expanded=true] i{transform:rotate(180deg)}
+.panel{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.panel>div{padding-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini .r{display:flex;align-items:center;gap:10px;font-size:13px}
+.mini .n{flex:0 0 70px;font-weight:600;color:var(--ink)}
+.mini .t{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
+.mini .t i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .8s ease}
+.mini .x{flex:0 0 56px;text-align:right}
+.panel ul{margin:0;padding-left:18px}
+.copy{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;transition:background .2s}
+.copy:hover{background:rgba(255,255,255,.14)}
+.top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.top.show{opacity:1;pointer-events:auto}
+.top:hover{transform:translateY(-3px)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+@media(max-width:600px){.bars{gap:8px}.labels{gap:8px}nav{position:static}nav .wrap{padding-top:14px;padding-bottom:14px}.links{gap:14px;font-size:14px}.links .pill{padding:9px 16px}}
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
 <nav><div class="wrap">
 <a class="logo" href="#top">Ahmad Haziem</a>
 <div class="links">
-<a href="#impact">Impact</a><a href="#work">Work</a><a href="#skills">Skills</a>
+<a href="#impact">Impact</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#education">Education</a>
 <a class="pill solid" href="#contact">Contact</a>
 </div>
 </div></nav>
 
 <header id="top" class="wrap">
-<div class="hero">
+<div class="hero reveal">
 <div class="eyebrow">Digital marketing intern · Final-year IT, IIUM</div>
 <h1>I make short-form videos and pick products with data.</h1>
 <p class="lead">Affiliate marketer and content creator on TikTok. I research what is in demand, negotiate with sellers, and use Claude (AI) to automate my video editing.</p>
@@ -97,22 +151,24 @@ section .wrap{display:flex;flex-direction:column;gap:30px}
 <div id="impact" class="band"><div class="wrap">
 <div class="label">Impact, Aug–Nov 2026</div>
 <div class="grid">
-<div class="stat"><b>RM70K</b><span>attributed sales (GMV)</span></div>
-<div class="stat"><b>6.1K</b><span>items sold</span></div>
-<div class="stat"><b>1.1M</b><span>views on my best TikTok video</span></div>
-<div class="stat"><b>200K</b><span>product clicks from my content</span></div>
+<div class="stat reveal"><b data-count="70" data-pre="RM" data-suf="K" data-dec="0">RM70K</b><span>attributed sales (GMV)</span></div>
+<div class="stat reveal"><b data-count="6.1" data-suf="K" data-dec="1">6.1K</b><span>items sold</span></div>
+<div class="stat reveal"><b data-count="1.1" data-suf="M" data-dec="1">1.1M</b><span>views on my best TikTok video</span></div>
+<div class="stat reveal"><b data-count="200" data-suf="K" data-dec="0">200K</b><span>product clicks from my content</span></div>
 </div>
-<div class="label" style="padding-top:8px">Attributed sales (GMV) by month, 2026</div>
-<div class="grid" style="gap:16px">
-<div class="month"><div class="m">August</div><div class="v">RM26.1K</div><div class="i">2.3K items sold</div></div>
-<div class="month"><div class="m">September</div><div class="v">RM14.7K</div><div class="i">1.4K items sold</div></div>
-<div class="month"><div class="m">October</div><div class="v">RM12.3K</div><div class="i">995 items sold</div></div>
-<div class="month"><div class="m">November</div><div class="v">RM16.9K</div><div class="i">1.4K items sold</div><div class="n">+43% vs October</div></div>
+<div class="label" style="padding-top:8px">Monthly performance, 2026 (tap a bar)</div>
+<div class="chart reveal">
+<div class="tabs" role="tablist" id="tabs">
+<button class="on" data-k="gmv">Sales (GMV)</button><button data-k="items">Items sold</button><button data-k="imp">Impressions</button><button data-k="clk">Clicks</button>
+</div>
+<div class="bars" id="bars"></div>
+<div class="labels"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+<div class="detail" id="detail"></div>
 </div>
 <div class="note">GMV is the total sales value attributed to my content, not my earnings. Source: TikTok analytics.</div>
 </div></div>
 
-<section><div class="wrap">
+<section><div class="wrap reveal">
 <h2>What I do</h2>
 <div class="grid">
 <div class="card"><div class="no">01</div><div class="t">Video and content</div><div class="d">Hooks, scripts and edits for short-form product videos in CapCut and TikTok.</div></div>
@@ -122,25 +178,45 @@ section .wrap{display:flex;flex-direction:column;gap:30px}
 </div>
 </div></section>
 
-<section id="work"><div class="wrap">
+<section id="work"><div class="wrap reveal">
 <h2>Selected work</h2>
 <div class="grid" style="gap:24px">
 <div class="work"><div class="banner">855K views</div><div class="body">
 <div class="k">Content</div><div class="t">Short-form product video series</div>
 <div class="d">Product demos on TikTok (insole, bottle, door rack), each opened with a spoken hook.</div>
-<div class="r">Result: 855K views across 3 videos · best 322.7K</div></div></div>
+<div class="r">Result: 855K views across 3 videos · best 322.7K</div>
+<button class="more" aria-expanded="false">See the 3 videos <i>&#9662;</i></button>
+<div class="panel"><div>
+<div class="mini">
+<div class="r"><span class="n">Bottle</span><span class="t"><i data-w="100"></i></span><span class="x">322.7K</span></div>
+<div class="r"><span class="n">Insole</span><span class="t"><i data-w="98.7"></i></span><span class="x">318.4K</span></div>
+<div class="r"><span class="n">Door rack</span><span class="t"><i data-w="66.3"></i></span><span class="x">214K</span></div>
+</div>
+<div>Each video opens with a spoken hook and on-screen caption in the first seconds. Source: TikTok analytics.</div>
+</div></div>
+</div></div>
 <div class="work"><div class="banner">5-figure months</div><div class="body">
 <div class="k">Research</div><div class="t">Finding high-demand products from data</div>
 <div class="d">Read platform data on sales, trends and commission rate to choose which products to promote.</div>
-<div class="r">Result: consistent five-figure monthly sales (RM12K–RM26K GMV)</div></div></div>
+<div class="r">Result: consistent five-figure monthly sales (RM12K–RM26K GMV)</div>
+<button class="more" aria-expanded="false">How I choose products <i>&#9662;</i></button>
+<div class="panel"><div>
+<ul><li>Check platform data: sales, trends and commission rate.</li><li>Pick products with real demand, then deal with the seller for samples and better commission.</li><li>Track views, watch time and clicks, then adjust the next video.</li></ul>
+</div></div>
+</div></div>
 <div class="work"><div class="banner">Hands-off editing</div><div class="body">
 <div class="k">Automation</div><div class="t">AI-assisted video editing workflow</div>
 <div class="d">Built an editing process with Claude, with reusable styles for talking-head and captioned videos.</div>
-<div class="r">Result: replaced 10+ minutes of manual phone editing per video</div></div></div>
+<div class="r">Result: replaced 10+ minutes of manual phone editing per video</div>
+<button class="more" aria-expanded="false">Before and after <i>&#9662;</i></button>
+<div class="panel"><div>
+<ul><li><b>Before:</b> 10+ minutes of manual editing on my phone for every video.</li><li><b>After:</b> an automated process with Claude, so I spend that time on research, filming and posting.</li><li><b>Reusable styles:</b> clean talking-head, and captioned with matched B-roll, sound effects and music.</li></ul>
+</div></div>
+</div></div>
 </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
+<section id="skills"><div class="wrap reveal">
 <h2>Skills and tools</h2>
 <div class="cols">
 <div><div class="label">Marketing</div><div class="tags">
@@ -150,7 +226,7 @@ section .wrap{display:flex;flex-direction:column;gap:30px}
 </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="education"><div class="wrap reveal">
 <h2>Education</h2>
 <div class="edu">
 <div class="a">
@@ -165,16 +241,82 @@ section .wrap{display:flex;flex-direction:column;gap:30px}
 </div>
 </div></section>
 
-<div id="contact" class="wrap">
+<div id="contact" class="wrap reveal">
 <div class="contact">
 <div><h2>Let's work together</h2><p>Looking for a 6-month digital marketing internship from 22 February 2027. Send me a message and I will reply quickly.</p></div>
 <div class="c">
 <a class="pill" href="mailto:a.haziem@student.iium.edu.my">a.haziem@student.iium.edu.my</a>
+<button class="copy" id="copy" type="button">Copy email</button>
 <a href="tel:0199887725">0199887725</a>
 <a href="https://www.linkedin.com/in/ahmad-haziem-7b1bb0287">LinkedIn profile</a>
 </div>
 </div>
 </div>
 
+<button class="top" id="top-btn" aria-label="Back to top">&#8593;</button>
+<script>
+(function(){
+var D={gmv:{l:"Sales (GMV)",v:[26.1,14.7,12.3,16.9],f:function(x){return"RM"+x+"K"}},
+items:{l:"Items sold",v:[2300,1400,995,1400],f:function(x){return x>=1000?(x/1000).toFixed(1).replace(".0","")+"K":x}},
+imp:{l:"Impressions",v:[2000,1100,906,1100],f:function(x){return x>=1000?(x/1000).toFixed(1)+"M":x+"K"}},
+clk:{l:"Clicks",v:[99.6,36.9,31.9,31.7],f:function(x){return x+"K"}}};
+var M=["August","September","October","November"],cur="gmv",sel=3;
+var bars=document.getElementById("bars"),det=document.getElementById("detail"),tabs=document.getElementById("tabs");
+function render(anim){
+var d=D[cur],mx=Math.max.apply(null,d.v);
+bars.innerHTML="";
+d.v.forEach(function(x,i){
+var b=document.createElement("button");b.className="bar"+(i===sel?" on":"");
+b.setAttribute("aria-label",M[i]+": "+d.f(x)+" "+d.l);
+b.innerHTML='<span class="v">'+d.f(x)+'</span><span class="col" style="height:'+(anim?0:x/mx*150)+'px"></span>';
+b.onclick=function(){sel=i;render(false)};bars.appendChild(b);
+if(anim)setTimeout(function(){b.querySelector(".col").style.height=(x/mx*150)+"px"},30);
+});
+det.innerHTML="<h4>"+M[sel]+" 2026</h4>"+Object.keys(D).map(function(k){return"<div><b>"+D[k].f(D[k].v[sel])+"</b><span>"+D[k].l+"</span></div>"}).join("");
+}
+tabs.onclick=function(e){var k=e.target.getAttribute("data-k");if(!k)return;cur=k;
+[].forEach.call(tabs.children,function(c){c.classList.toggle("on",c===e.target)});render(true)};
+render(true);
+
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function count(el){
+var t=parseFloat(el.dataset.count),dec=+el.dataset.dec,pre=el.dataset.pre||"",suf=el.dataset.suf||"";
+if(rm){return}
+var st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/1100,1),e=1-Math.pow(1-p,3);
+el.textContent=pre+(t*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)}
+requestAnimationFrame(step)}
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
+en.target.classList.add("in");
+en.target.querySelectorAll("[data-count]").forEach(count);
+if(en.target.matches("[data-count]"))count(en.target);
+io.unobserve(en.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+document.querySelectorAll(".more").forEach(function(b){
+b.onclick=function(){
+var p=b.nextElementSibling,open=b.getAttribute("aria-expanded")==="true";
+b.setAttribute("aria-expanded",!open);
+p.style.maxHeight=open?"0":p.scrollHeight+"px";
+p.querySelectorAll("[data-w]").forEach(function(i){i.style.width=open?"0":i.dataset.w+"%"});
+}});
+
+var secs=["impact","work","skills","education","contact"].map(function(id){return document.getElementById(id)}),
+links=[].slice.call(document.querySelectorAll(".links a:not(.pill)"));
+var bt=document.getElementById("top-btn"),pr=document.getElementById("progress");
+function onScroll(){
+var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+pr.style.width=(h>0?y/h*100:0)+"%";bt.classList.toggle("show",y>600);
+var cur2="";secs.forEach(function(s){if(s&&s.getBoundingClientRect().top<140)cur2=s.id});
+links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur2)})}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+bt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+
+var cp=document.getElementById("copy");
+cp.onclick=function(){var t="a.haziem@student.iium.edu.my";
+function done(){cp.textContent="Copied!";setTimeout(function(){cp.textContent="Copy email"},1800)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){})}
+else{var i=document.createElement("input");i.value=t;document.body.appendChild(i);i.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(i)}};
+})();
+</script>
 </body>
 </html>
