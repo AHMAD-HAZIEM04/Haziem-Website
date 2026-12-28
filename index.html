@@ -1,37 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Links</title>
-  <link rel="stylesheet" href="design.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmad Haziem — Digital Marketing Portfolio</title>
+<meta name="description" content="Affiliate marketer and content creator on TikTok. Short-form video, product research from data, seller negotiation and AI-assisted video editing with Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--accent:#0F766E;--ink:#111827;--muted:#4B5563;--line:#E5E7EB;--bg:#FAFAF7;--tint:#EEF6F5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.logo{font-weight:800;font-size:18px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px;font-weight:500;color:#374151}
+.pill{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px}
+.pill.solid{background:var(--accent);color:#fff}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.line{border:1.5px solid var(--ink)}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero{padding:80px 0 64px;display:flex;flex-direction:column;gap:24px;max-width:760px}
+h1{margin:0;font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+h2{margin:0;font-size:34px;letter-spacing:-.02em;font-weight:800}
+.lead{margin:0;font-size:19px;color:var(--muted);max-width:620px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:15px;color:var(--muted)}
+.band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:28px}
+.label{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.grid{display:flex;flex-wrap:wrap;gap:20px}
+.stat{flex:1 1 220px;padding:24px;border-radius:16px;background:var(--tint)}
+.stat b{display:block;font-size:46px;font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+.stat span{font-size:16px;color:#374151}
+.month{flex:1 1 200px;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.month .m{font-size:14px;font-weight:600;color:var(--muted)}
+.month .v{font-size:26px;font-weight:700}
+.month .i{font-size:14px;color:var(--muted)}
+.month .n{font-size:13px;font-weight:600;color:var(--accent)}
+.note{font-size:13px;color:#6B7280}
+section{padding:64px 0 8px}
+section .wrap{display:flex;flex-direction:column;gap:30px}
+.card{flex:1 1 240px;display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.card .no{font-size:14px;font-weight:700;color:var(--accent)}
+.card .t{font-size:20px;font-weight:700}
+.card .d{font-size:16px;color:var(--muted)}
+.work{flex:1 1 320px;display:flex;flex-direction:column;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.banner{padding:36px 24px;background:var(--tint);color:var(--accent);font-size:34px;font-weight:800;letter-spacing:-.02em}
+.work .body{padding:24px;display:flex;flex-direction:column;gap:12px}
+.work .k{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.work .t{font-size:21px;font-weight:700;line-height:1.25}
+.work .d{font-size:15px;color:var(--muted)}
+.work .r{padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid #D1D5DB;font-size:15px;font-weight:500}
+.tag.t2{background:var(--tint);border-color:#CFE3E0}
+.cols{display:flex;flex-wrap:wrap;gap:40px}
+.cols>div{flex:1 1 360px;display:flex;flex-direction:column;gap:14px}
+.edu{padding:28px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.edu .a{flex:1 1 360px;display:flex;flex-direction:column;gap:6px}
+.edu .big{font-size:30px;font-weight:800;color:var(--accent)}
+.contact{margin:56px 0 72px;padding:48px;border-radius:24px;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.contact h2{color:#fff}
+.contact p{margin:12px 0 0;font-size:17px;color:#D1D5DB;max-width:460px}
+.contact .c{display:flex;flex-direction:column;gap:12px;text-align:center}
+.contact .c .pill{background:#fff;color:var(--ink)}
+@media(max-width:600px){.contact{padding:32px 24px}.hero{padding:48px 0 40px}}
+</style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Profile Section -->
-    <div class="profile">
-      <img src="profile.jpg" alt="Profile Picture">
-      <h1>Hayz Store</h1>
-      <p>Content Creator | IT Enthusiast | Calisthenics</p>
-    </div>
+<nav><div class="wrap">
+<a class="logo" href="#top">Ahmad Haziem</a>
+<div class="links">
+<a href="#impact">Impact</a><a href="#work">Work</a><a href="#skills">Skills</a>
+<a class="pill solid" href="#contact">Contact</a>
+</div>
+</div></nav>
 
-    <!-- Links -->
-    <div class="links">
-     <a href="#">🌐 Portfolio</a>
-     <a href="#">🏋️‍♂️ HomeGym Equipment</a>
-     <a href="#">🔗 LinkedIn</a>
-     <a href="#">📸 Instagram</a>
-     <a href="#">📧 Email Me</a>
-   </div>
+<header id="top" class="wrap">
+<div class="hero">
+<div class="eyebrow">Digital marketing intern · Final-year IT, IIUM</div>
+<h1>I make short-form videos and pick products with data.</h1>
+<p class="lead">Affiliate marketer and content creator on TikTok. I research what is in demand, negotiate with sellers, and use Claude (AI) to automate my video editing.</p>
+<div class="row">
+<a class="pill dark" href="#work">See my work</a>
+<a class="pill line" href="#contact">Contact me</a>
+</div>
+<div class="small">Available for a 6-month internship from 22 February 2027 · Batu Caves, Selangor · open to relocate</div>
+</div>
+</header>
 
+<div id="impact" class="band"><div class="wrap">
+<div class="label">Impact, Aug–Nov 2026</div>
+<div class="grid">
+<div class="stat"><b>RM70K</b><span>attributed sales (GMV)</span></div>
+<div class="stat"><b>6.1K</b><span>items sold</span></div>
+<div class="stat"><b>1.1M</b><span>views on my best TikTok video</span></div>
+<div class="stat"><b>200K</b><span>product clicks from my content</span></div>
+</div>
+<div class="label" style="padding-top:8px">Attributed sales (GMV) by month, 2026</div>
+<div class="grid" style="gap:16px">
+<div class="month"><div class="m">August</div><div class="v">RM26.1K</div><div class="i">2.3K items sold</div></div>
+<div class="month"><div class="m">September</div><div class="v">RM14.7K</div><div class="i">1.4K items sold</div></div>
+<div class="month"><div class="m">October</div><div class="v">RM12.3K</div><div class="i">995 items sold</div></div>
+<div class="month"><div class="m">November</div><div class="v">RM16.9K</div><div class="i">1.4K items sold</div><div class="n">+43% vs October</div></div>
+</div>
+<div class="note">GMV is the total sales value attributed to my content, not my earnings. Source: TikTok analytics.</div>
+</div></div>
 
-    <!-- Footer -->
-    <footer>
-      © 2025 | Built with ❤️ in Red & Black
-    </footer>
-  </div>
+<section><div class="wrap">
+<h2>What I do</h2>
+<div class="grid">
+<div class="card"><div class="no">01</div><div class="t">Video and content</div><div class="d">Hooks, scripts and edits for short-form product videos in CapCut and TikTok.</div></div>
+<div class="card"><div class="no">02</div><div class="t">Product research</div><div class="d">Read platform data on sales, trends and commission to decide what to promote.</div></div>
+<div class="card"><div class="no">03</div><div class="t">Seller deals</div><div class="d">Negotiate directly with sellers for free samples, stock estimates and higher commission.</div></div>
+<div class="card"><div class="no">04</div><div class="t">AI workflow</div><div class="d">Edit videos with Claude and automate repeatable steps to save hands-on time.</div></div>
+</div>
+</div></section>
 
-  <script src="javascript.js"></script>
+<section id="work"><div class="wrap">
+<h2>Selected work</h2>
+<div class="grid" style="gap:24px">
+<div class="work"><div class="banner">855K views</div><div class="body">
+<div class="k">Content</div><div class="t">Short-form product video series</div>
+<div class="d">Product demos on TikTok (insole, bottle, door rack), each opened with a spoken hook.</div>
+<div class="r">Result: 855K views across 3 videos · best 322.7K</div></div></div>
+<div class="work"><div class="banner">5-figure months</div><div class="body">
+<div class="k">Research</div><div class="t">Finding high-demand products from data</div>
+<div class="d">Read platform data on sales, trends and commission rate to choose which products to promote.</div>
+<div class="r">Result: consistent five-figure monthly sales (RM12K–RM26K GMV)</div></div></div>
+<div class="work"><div class="banner">Hands-off editing</div><div class="body">
+<div class="k">Automation</div><div class="t">AI-assisted video editing workflow</div>
+<div class="d">Built an editing process with Claude, with reusable styles for talking-head and captioned videos.</div>
+<div class="r">Result: replaced 10+ minutes of manual phone editing per video</div></div></div>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills and tools</h2>
+<div class="cols">
+<div><div class="label">Marketing</div><div class="tags">
+<span class="tag">Affiliate marketing</span><span class="tag">Short-form video</span><span class="tag">Copywriting and hooks</span><span class="tag">Scriptwriting</span><span class="tag">Trend and product research</span><span class="tag">Performance analysis</span><span class="tag">Seller negotiation</span><span class="tag">AI video editing with Claude</span></div></div>
+<div><div class="label">Tools</div><div class="tags">
+<span class="tag t2">Claude (AI)</span><span class="tag t2">CapCut</span><span class="tag t2">TikTok</span><span class="tag t2">Canva</span><span class="tag t2">HTML/CSS</span></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Education</h2>
+<div class="edu">
+<div class="a">
+<div style="font-size:20px;font-weight:700">Kulliyyah of Information and Communication Technology, International Islamic University Malaysia</div>
+<div class="small">Specialisation: Information Assurance and Security · Oct 2023 – Oct 2027</div>
+<div class="small">Final Year Project: SMS Phishing Detection Mobile App using Machine Learning</div>
+</div>
+<div class="row" style="gap:32px;align-items:flex-start">
+<div><div class="big">3.43</div><div class="small">CGPA</div></div>
+<div><div class="big">4</div><div class="small">Dean's List semesters</div></div>
+</div>
+</div>
+</div></section>
+
+<div id="contact" class="wrap">
+<div class="contact">
+<div><h2>Let's work together</h2><p>Looking for a 6-month digital marketing internship from 22 February 2027. Send me a message and I will reply quickly.</p></div>
+<div class="c">
+<a class="pill" href="mailto:haziem012@gmail.com">haziem012@gmail.com</a>
+<a href="tel:0199887725">0199887725</a>
+<a href="https://www.linkedin.com/in/ahmad-haziem-7b1bb0287">LinkedIn profile</a>
+</div>
+</div>
+</div>
+
 </body>
 </html>
