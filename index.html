@@ -48,7 +48,7 @@ section .wrap{display:flex;flex-direction:column;gap:30px}
 .card .no{font-size:14px;font-weight:700;color:var(--accent)}
 .card .t{font-size:20px;font-weight:700}
 .card .d{font-size:16px;color:var(--muted)}
-.work{flex:1 1 320px;display:flex;flex-direction:column;border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.work{flex:1 1 100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
 .banner{padding:36px 24px;background:var(--tint);color:var(--accent);font-size:34px;font-weight:800;letter-spacing:-.02em}
 .work .body{padding:24px;display:flex;flex-direction:column;gap:12px}
 .work .k{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -102,18 +102,13 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 .detail b{display:block;font-size:22px;color:var(--accent)}
 .detail span{font-size:13px;color:var(--muted)}
 .detail h4{flex:1 1 100%;margin:0;font-size:15px}
-.more{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px}
-.more i{display:inline-block;font-style:normal;transition:transform .25s}
-.more[aria-expanded=true] i{transform:rotate(180deg)}
-.panel{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.panel>div{padding-top:14px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--muted)}
 .mini{display:flex;flex-direction:column;gap:6px}
 .mini .r{display:flex;align-items:center;gap:10px;font-size:13px}
 .mini .n{flex:0 0 92px;font-weight:600;color:var(--ink)}
 .mini .t{flex:1;height:8px;border-radius:99px;background:var(--tint);overflow:hidden}
 .mini .t i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .8s ease}
 .mini .x{flex:0 0 56px;text-align:right}
-.panel ul{margin:0;padding-left:18px}
+.media ul{margin:0;padding-left:18px}
 .copy{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;transition:background .2s}
 .copy:hover{background:rgba(255,255,255,.14)}
 .top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
@@ -131,7 +126,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 .proof button:hover,.strip button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,118,110,.16)}
 .proof img{height:170px;width:auto;display:block}
 .proof figcaption,.strip figcaption{font-size:12px;color:var(--muted);padding-top:6px;text-align:center}
-.strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+.strip{display:flex;flex-wrap:wrap;gap:10px;padding:2px}
 .strip img{height:150px;width:auto;display:block}
 .ba{display:flex;gap:10px}
 .ba figure{flex:1;margin:0;display:flex;flex-direction:column;gap:6px}
@@ -141,6 +136,12 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 .lb{position:fixed;inset:0;background:rgba(17,24,39,.86);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
 .lb.show{display:flex}
 .lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.work .info{display:flex;flex-direction:column}
+.media{padding:24px;display:flex;flex-direction:column;gap:16px;border-left:1px solid var(--line);font-size:14px;color:var(--muted);justify-content:center;min-width:0}
+.media .shot{max-width:300px}
+.strip img{height:150px}
+.ba{max-width:440px}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}.media{border-left:0;border-top:1px solid var(--line)}.strip img{height:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 @media(max-width:600px){.hh{gap:8px}.photo{order:-1;flex:0 0 150px;width:150px;aspect-ratio:1;border-radius:50%;margin-top:24px}.proof img{height:140px}.bars{gap:8px}.labels{gap:8px}nav{position:static}nav .wrap{padding-top:14px;padding-bottom:14px}.links{gap:14px;font-size:14px}.links .pill{padding:9px 16px}}
 </style>
@@ -212,13 +213,13 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 
 <section id="work"><div class="wrap reveal">
 <h2>Selected work</h2>
+<p class="lead" style="margin-top:-14px">Real videos, real analytics and the editing workflow, all in one place. Tap any picture to enlarge it.</p>
 <div class="grid" style="gap:24px">
-<div class="work"><div class="banner">2.3M views</div><div class="body">
+<div class="work"><div class="info"><div class="banner">2.3M views</div><div class="body">
 <div class="k">Content</div><div class="t">Short-form product video series</div>
 <div class="d">Product demos on TikTok (twister bar, insole, foldable table, towel rack, phone holder, posture corrector), each opened with a spoken hook.</div>
 <div class="r">Result: 2.3M views across 6 videos · best 1.1M</div>
-<button class="more" aria-expanded="false">See the 6 videos <i>&#9662;</i></button>
-<div class="panel"><div>
+</div></div><div class="media">
 <div class="strip">
 <figure><button type="button" data-lb="img/v-twister.jpg"><img src="img/v-twister.jpg" width="400" height="535" loading="lazy" alt="Twister bar video, 1.1M views"></button></figure>
 <figure><button type="button" data-lb="img/v-insole.jpg"><img src="img/v-insole.jpg" width="400" height="521" loading="lazy" alt="Insole video, 352.6K views"></button></figure>
@@ -236,32 +237,24 @@ nav{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.92);backdrop-f
 <div class="r"><span class="n">Posture</span><span class="t"><i data-w="11.1"></i></span><span class="x">122K</span></div>
 </div>
 <div>Each video opens with a spoken hook and on-screen caption in the first seconds. Source: TikTok.</div>
-</div></div>
-</div></div>
-<div class="work"><div class="banner">5-figure months</div><div class="body">
+</div></div><div class="work"><div class="info"><div class="banner">5-figure months</div><div class="body">
 <div class="k">Research</div><div class="t">Finding high-demand products from data</div>
 <div class="d">Read platform data on sales, trends and commission rate to choose which products to promote.</div>
 <div class="r">Result: consistent five-figure monthly sales (RM12K–RM26K GMV)</div>
-<button class="more" aria-expanded="false">How I choose products <i>&#9662;</i></button>
-<div class="panel"><div>
+</div></div><div class="media">
 <img class="shot" data-lb="img/product-data.jpg" src="img/product-data.jpg" width="900" height="716" loading="lazy" alt="TikTok Shop product data: orders, click-through rate, number of creators and add-to-cart users">
 <ul><li>Check platform data: sales, trends and commission rate.</li><li>Pick products with real demand, then deal with the seller for samples and better commission.</li><li>Track views, watch time and clicks, then adjust the next video.</li></ul>
-</div></div>
-</div></div>
-<div class="work"><div class="banner">Hands-off editing</div><div class="body">
+</div></div><div class="work"><div class="info"><div class="banner">Hands-off editing</div><div class="body">
 <div class="k">Automation</div><div class="t">AI-assisted video editing workflow</div>
 <div class="d">Built an editing process with Claude, with reusable styles for talking-head and captioned videos.</div>
 <div class="r">Result: replaced 10+ minutes of manual phone editing per video</div>
-<button class="more" aria-expanded="false">Before and after <i>&#9662;</i></button>
-<div class="panel"><div>
+</div></div><div class="media">
 <div class="ba">
 <figure><video controls muted playsinline preload="none" poster="img/before-poster.jpg" src="video/before.mp4"></video><figcaption>Before: raw clip, 31s</figcaption></figure>
 <figure><video controls muted playsinline preload="none" poster="img/after-poster.jpg" src="video/after.mp4"></video><figcaption>After: edited with Claude, 27s</figcaption></figure>
 </div>
 <ul><li><b>Before:</b> 10+ minutes of manual editing on my phone for every video.</li><li><b>After:</b> an automated process with Claude, so I spend that time on research, filming and posting.</li><li><b>Reusable styles:</b> clean talking-head, and captioned with matched B-roll, sound effects and music.</li></ul>
-</div></div>
-</div></div>
-</div>
+</div></div></div>
 </div></section>
 
 <section id="skills"><div class="wrap reveal">
@@ -336,17 +329,10 @@ requestAnimationFrame(step)}
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){
 en.target.classList.add("in");
 en.target.querySelectorAll("[data-count]").forEach(count);
+en.target.querySelectorAll("[data-w]").forEach(function(i){i.style.width=i.dataset.w+"%"});
 if(en.target.matches("[data-count]"))count(en.target);
 io.unobserve(en.target)}})},{threshold:.15});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
-
-document.querySelectorAll(".more").forEach(function(b){
-b.onclick=function(){
-var p=b.nextElementSibling,open=b.getAttribute("aria-expanded")==="true";
-b.setAttribute("aria-expanded",!open);
-p.style.maxHeight=open?"0":p.scrollHeight+"px";
-p.querySelectorAll("[data-w]").forEach(function(i){i.style.width=open?"0":i.dataset.w+"%"});
-}});
 
 var secs=["impact","work","skills","education","contact"].map(function(id){return document.getElementById(id)}),
 links=[].slice.call(document.querySelectorAll(".links a:not(.pill)"));
